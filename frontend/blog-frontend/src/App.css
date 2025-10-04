@@ -1,0 +1,221 @@
+/* === CSS Variables for Easy Customization === */
+:root {
+  --background-color: #1a202c;
+  --card-color: #2d3748;
+  --border-color: #4a5568;
+  --primary-text: #edf2f7;
+  --secondary-text: #a0aec0;
+  --accent-color: #4299e1;
+  --accent-hover: #2b6cb0;
+  --box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* === Global Styles & New Font === */
+body {
+    font-family: 'Inter', sans-serif; /* Our new font */
+    margin: 0;
+    background-color: var(--background-color);
+    color: var(--primary-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* === Centered Container === */
+.container {
+    max-width: 800px;
+    margin: 3rem auto;
+    padding: 0 1rem;
+}
+
+/* === Navbar Styling === */
+nav {
+    background-color: var(--card-color);
+    padding: 1rem 2rem;
+    box-shadow: var(--box-shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+nav .brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-decoration: none;
+    color: var(--primary-text);
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+nav ul a {
+    text-decoration: none;
+    color: var(--secondary-text);
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+nav ul a:hover {
+    color: var(--primary-text);
+}
+
+nav ul button {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+nav ul button:hover {
+    background-color: var(--accent-hover);
+}
+
+/* === Main Content Area === */
+h1 {
+    font-size: 2.75rem;
+    font-weight: 800;
+    color: var(--primary-text);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+}
+
+.post-summary {
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--box-shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.post-summary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.post-summary h2 {
+    margin-top: 0;
+    color: var(--accent-color);
+}
+
+.post-summary p {
+    color: var(--secondary-text);
+}
+
+/* === Forms (Login, Register, New Post) === */
+.auth-form, .post-form {
+    background-color: var(--card-color);
+    padding: 2.5rem;
+    border-radius: 0.75rem;
+    box-shadow: var(--box-shadow);
+    max-width: 500px;
+    margin: 4rem auto;
+    border: 1px solid var(--border-color);
+}
+
+.auth-form h2, .post-form h2 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 2rem;
+    color: var(--primary-text);
+    font-weight: 700;
+}
+
+.auth-form input, .post-form input, .post-form textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.375rem;
+    box-sizing: border-box;
+    font-size: 1rem;
+    background-color: var(--background-color);
+    color: var(--primary-text);
+}
+
+.auth-form input:focus, .post-form input:focus, .post-form textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.5);
+}
+
+.auth-form button, .post-form button {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background-color 0.2s;
+    margin-top: 1rem;
+}
+
+.auth-form button:hover, .post-form button:hover {
+    background-color: var(--accent-hover);
+}
+
+/* === NEW STYLES FOR EDIT/DELETE BUTTONS === */
+.post-meta {
+  font-size: 0.9rem;
+  color: var(--secondary-text);
+  margin-top: -1rem;
+  margin-bottom: 1rem;
+}
+
+.post-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.post-actions .button-edit,
+.post-actions .button-delete {
+  padding: 0.5rem 1.25rem;
+  border: none;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: bold;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.post-actions .button-edit:active,
+.post-actions .button-delete:active {
+  transform: scale(0.98);
+}
+
+.button-edit {
+  background-color: #f6ad55; /* Orange */
+  color: #1a202c;
+}
+
+.button-edit:hover {
+  background-color: #ed8936;
+}
+
+.button-delete {
+  background-color: #f56565; /* Red */
+  color: white;
+}
+
+.button-delete:hover {
+  background-color: #e53e3e;
+}
